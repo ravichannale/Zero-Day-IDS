@@ -40,11 +40,11 @@
     "severity_critical_threshold": 0.85
   },
   "training_times_sec": {
-    "RandomForest": 1.093,
-    "SVM": 1.23,
-    "XGBoost": 0.879,
-    "IsolationForest": 0.955,
-    "Autoencoder": 4.014
+    "RandomForest": 0.978,
+    "SVM": 1.062,
+    "XGBoost": 0.661,
+    "IsolationForest": 0.822,
+    "Autoencoder": 3.211
   },
   "autoencoder_loss_curve": [
     1.01049,
@@ -391,5 +391,5 @@
     "06_feature_importance.png",
     "07_severity_response_summary.png"
   ],
-  "total_pipeline_seconds": 15.88
+  "total_pipeline_seconds": 12.99
 }

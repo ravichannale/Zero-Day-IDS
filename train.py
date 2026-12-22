@@ -328,7 +328,7 @@ def main(dataset_path: Path, regenerate_data: bool = False) -> None:
     report_lines = [
         "=" * 78,
         "AI-POWERED ZERO-DAY CYBERATTACK DETECTION & AUTOMATED THREAT RESPONSE SYSTEM",
-        "Evaluation & Automated Response Report (CMRIT - BCS076 Phase 2)",
+        "Evaluation & Automated Response Report",
         "=" * 78,
         f"Dataset          : {dataset_path.name} ({payload['dataset']['type']})",
         f"Clean Flows      : {clean_stats['clean_rows']} (duplicates removed: {clean_stats['duplicates_removed']}, missing imputed: {clean_stats['missing_cells_before']})",

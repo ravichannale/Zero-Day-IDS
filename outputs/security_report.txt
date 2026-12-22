@@ -1,12 +1,12 @@
 ==============================================================================
 AI-POWERED ZERO-DAY CYBERATTACK DETECTION & AUTOMATED THREAT RESPONSE SYSTEM
-Evaluation & Automated Response Report (CMRIT - BCS076 Phase 2)
+Evaluation & Automated Response Report
 ==============================================================================
 Dataset          : network_flows.csv (Synthetic CIC-IDS2017 / UNSW-NB15-style network flow benchmark)
 Clean Flows      : 12000 (duplicates removed: 0, missing imputed: 60)
 Train Split      : 6825 flows (Benign + Known Attacks ONLY — ZERO Zero-Day exposure)
 Test Split       : 3600 flows (Benign: 1400, Known: 700, Unseen Zero-Day: 1500)
-Total Runtime    : 15.88s
+Total Runtime    : 12.99s
 
 MODEL PERFORMANCE COMPARISON (Combined Test Set)
 ------------------------------------------------------------------------------
