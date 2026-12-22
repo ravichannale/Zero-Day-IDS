@@ -1,0 +1,395 @@
+{
+  "project": "AI-Powered Zero-Day Cyberattack Detection and Automated Threat Response System",
+  "dataset": {
+    "path": "network_flows.csv",
+    "type": "Synthetic CIC-IDS2017 / UNSW-NB15-style network flow benchmark",
+    "cleaning": {
+      "raw_rows": 12000,
+      "missing_cells_before": 60,
+      "duplicates_removed": 0,
+      "inf_replaced": 0,
+      "clean_rows": 12000
+    },
+    "class_distribution": {
+      "BENIGN": 7000,
+      "DoS": 1000,
+      "PortScan": 900,
+      "BruteForce": 800,
+      "WebAttack": 800,
+      "ZeroDay_Exfil": 550,
+      "ZeroDay_C2Beacon": 500,
+      "ZeroDay_SlowLoris": 450
+    },
+    "split": {
+      "train_total": 6825,
+      "train_benign": 4550,
+      "train_known_attack": 2275,
+      "val_total": 1575,
+      "test_total": 3600,
+      "test_benign": 1400,
+      "test_known_attack": 700,
+      "test_zeroday_attack": 1500
+    }
+  },
+  "thresholds": {
+    "iforest_threshold": -0.006,
+    "autoencoder_threshold": 0.1658,
+    "supervised_attack_threshold": 0.5,
+    "risk_suspicious_threshold": 0.45,
+    "risk_malicious_threshold": 0.65,
+    "severity_critical_threshold": 0.85
+  },
+  "training_times_sec": {
+    "RandomForest": 1.093,
+    "SVM": 1.23,
+    "XGBoost": 0.879,
+    "IsolationForest": 0.955,
+    "Autoencoder": 4.014
+  },
+  "autoencoder_loss_curve": [
+    1.01049,
+    0.91471,
+    0.67914,
+    0.34309,
+    0.24608,
+    0.21779,
+    0.19648,
+    0.17445,
+    0.1428,
+    0.11778,
+    0.0997,
+    0.08578,
+    0.0728,
+    0.06367,
+    0.05749,
+    0.05373,
+    0.05135,
+    0.04993,
+    0.04965,
+    0.04813,
+    0.04719,
+    0.04692,
+    0.04629,
+    0.04474,
+    0.04382,
+    0.0428,
+    0.04203,
+    0.04117,
+    0.03992,
+    0.03909,
+    0.03819,
+    0.03757,
+    0.03668,
+    0.03599,
+    0.03542,
+    0.03514,
+    0.03472,
+    0.03436,
+    0.034,
+    0.03368,
+    0.03349,
+    0.0332,
+    0.03294,
+    0.03273,
+    0.03276,
+    0.03265,
+    0.03245,
+    0.03216,
+    0.03197,
+    0.03196,
+    0.03161,
+    0.03162,
+    0.03158,
+    0.0316,
+    0.03148,
+    0.03122,
+    0.03108,
+    0.03092,
+    0.03079,
+    0.03099,
+    0.03081,
+    0.0305,
+    0.03044,
+    0.03044,
+    0.03041,
+    0.03031,
+    0.03044,
+    0.03,
+    0.02998,
+    0.03014,
+    0.03002,
+    0.02976,
+    0.02984,
+    0.02968,
+    0.02946,
+    0.0294,
+    0.0295,
+    0.02949,
+    0.0293,
+    0.02941
+  ],
+  "model_metrics": {
+    "RandomForest": {
+      "accuracy": 0.6322,
+      "precision": 1.0,
+      "recall": 0.3982,
+      "f1_score": 0.5696,
+      "roc_auc": 0.9818,
+      "false_positive_rate": 0.0,
+      "known_attack_recall": 1.0,
+      "zeroday_recall": 0.1173,
+      "tp": 876,
+      "fp": 0,
+      "tn": 1400,
+      "fn": 1324
+    },
+    "SVM": {
+      "accuracy": 0.7525,
+      "precision": 0.9992,
+      "recall": 0.5955,
+      "f1_score": 0.7462,
+      "roc_auc": 0.9986,
+      "false_positive_rate": 0.0007,
+      "known_attack_recall": 0.9971,
+      "zeroday_recall": 0.408,
+      "tp": 1310,
+      "fp": 1,
+      "tn": 1399,
+      "fn": 890
+    },
+    "XGBoost": {
+      "accuracy": 0.6475,
+      "precision": 1.0,
+      "recall": 0.4232,
+      "f1_score": 0.5947,
+      "roc_auc": 0.9771,
+      "false_positive_rate": 0.0,
+      "known_attack_recall": 1.0,
+      "zeroday_recall": 0.154,
+      "tp": 931,
+      "fp": 0,
+      "tn": 1400,
+      "fn": 1269
+    },
+    "IsolationForest": {
+      "accuracy": 0.9872,
+      "precision": 0.9825,
+      "recall": 0.9968,
+      "f1_score": 0.9896,
+      "roc_auc": 0.9984,
+      "false_positive_rate": 0.0279,
+      "known_attack_recall": 0.9929,
+      "zeroday_recall": 0.9987,
+      "tp": 2193,
+      "fp": 39,
+      "tn": 1361,
+      "fn": 7
+    },
+    "Autoencoder": {
+      "accuracy": 0.9858,
+      "precision": 0.9799,
+      "recall": 0.9973,
+      "f1_score": 0.9885,
+      "roc_auc": 0.9996,
+      "false_positive_rate": 0.0321,
+      "known_attack_recall": 0.9914,
+      "zeroday_recall": 1.0,
+      "tp": 2194,
+      "fp": 45,
+      "tn": 1355,
+      "fn": 6
+    },
+    "HybridSystem": {
+      "accuracy": 0.98,
+      "precision": 0.9683,
+      "recall": 1.0,
+      "f1_score": 0.9839,
+      "roc_auc": 0.9994,
+      "false_positive_rate": 0.0514,
+      "known_attack_recall": 1.0,
+      "zeroday_recall": 1.0,
+      "tp": 2200,
+      "fp": 72,
+      "tn": 1328,
+      "fn": 0
+    }
+  },
+  "per_class_recall": {
+    "RandomForest": {
+      "DoS": 1.0,
+      "PortScan": 1.0,
+      "BruteForce": 1.0,
+      "WebAttack": 1.0,
+      "ZeroDay_Exfil": 0.0018,
+      "ZeroDay_C2Beacon": 0.0,
+      "ZeroDay_SlowLoris": 0.3889
+    },
+    "SVM": {
+      "DoS": 1.0,
+      "PortScan": 1.0,
+      "BruteForce": 1.0,
+      "WebAttack": 0.9875,
+      "ZeroDay_Exfil": 0.4745,
+      "ZeroDay_C2Beacon": 0.402,
+      "ZeroDay_SlowLoris": 0.3333
+    },
+    "XGBoost": {
+      "DoS": 1.0,
+      "PortScan": 1.0,
+      "BruteForce": 1.0,
+      "WebAttack": 1.0,
+      "ZeroDay_Exfil": 0.0018,
+      "ZeroDay_C2Beacon": 0.0,
+      "ZeroDay_SlowLoris": 0.5111
+    },
+    "IsolationForest": {
+      "DoS": 1.0,
+      "PortScan": 1.0,
+      "BruteForce": 1.0,
+      "WebAttack": 0.9688,
+      "ZeroDay_Exfil": 0.9964,
+      "ZeroDay_C2Beacon": 1.0,
+      "ZeroDay_SlowLoris": 1.0
+    },
+    "Autoencoder": {
+      "DoS": 1.0,
+      "PortScan": 1.0,
+      "BruteForce": 1.0,
+      "WebAttack": 0.9625,
+      "ZeroDay_Exfil": 1.0,
+      "ZeroDay_C2Beacon": 1.0,
+      "ZeroDay_SlowLoris": 1.0
+    },
+    "HybridSystem": {
+      "DoS": 1.0,
+      "PortScan": 1.0,
+      "BruteForce": 1.0,
+      "WebAttack": 1.0,
+      "ZeroDay_Exfil": 1.0,
+      "ZeroDay_C2Beacon": 1.0,
+      "ZeroDay_SlowLoris": 1.0
+    }
+  },
+  "top_features": [
+    {
+      "feature": "failed_conn_ratio",
+      "importance": 0.4453
+    },
+    {
+      "feature": "flow_duration_ms",
+      "importance": 0.1931
+    },
+    {
+      "feature": "fwd_bwd_ratio",
+      "importance": 0.0907
+    },
+    {
+      "feature": "avg_packet_size",
+      "importance": 0.0814
+    },
+    {
+      "feature": "dst_port",
+      "importance": 0.0413
+    },
+    {
+      "feature": "syn_flag_ratio",
+      "importance": 0.0392
+    },
+    {
+      "feature": "packets_per_sec",
+      "importance": 0.0234
+    },
+    {
+      "feature": "packet_count",
+      "importance": 0.0194
+    },
+    {
+      "feature": "unique_dst_ports_window",
+      "importance": 0.0132
+    },
+    {
+      "feature": "rst_flag_ratio",
+      "importance": 0.0128
+    },
+    {
+      "feature": "inter_arrival_mean_ms",
+      "importance": 0.0113
+    },
+    {
+      "feature": "total_bytes",
+      "importance": 0.0089
+    }
+  ],
+  "ae_error_by_class": {
+    "BENIGN": {
+      "mean": 0.057,
+      "median": 0.047,
+      "p95": 0.145
+    },
+    "DoS": {
+      "mean": 13.836,
+      "median": 13.604,
+      "p95": 23.189
+    },
+    "PortScan": {
+      "mean": 17.342,
+      "median": 16.955,
+      "p95": 24.277
+    },
+    "BruteForce": {
+      "mean": 1.949,
+      "median": 1.814,
+      "p95": 3.728
+    },
+    "WebAttack": {
+      "mean": 0.544,
+      "median": 0.455,
+      "p95": 1.219
+    },
+    "ZeroDay_Exfil": {
+      "mean": 8.055,
+      "median": 9.672,
+      "p95": 11.207
+    },
+    "ZeroDay_C2Beacon": {
+      "mean": 4.853,
+      "median": 5.517,
+      "p95": 6.546
+    },
+    "ZeroDay_SlowLoris": {
+      "mean": 5.949,
+      "median": 5.329,
+      "p95": 11.733
+    }
+  },
+  "response_summary": {
+    "total_alerts": 2272,
+    "unique_blocked_ips": 119,
+    "unique_rate_limited_ips": 37,
+    "action_counts": {
+      "BLOCK_IP": 2212,
+      "RATE_LIMIT_AND_MONITOR": 58,
+      "ALERT_ONLY_WHITELISTED": 2
+    },
+    "severity_counts": {
+      "HIGH": 1302,
+      "CRITICAL": 911,
+      "MEDIUM": 59
+    },
+    "source_counts": {
+      "ZERO_DAY_ANOMALY": 1341,
+      "HYBRID_CONFIRMED": 929,
+      "KNOWN_ML_CLASSIFIER": 2
+    }
+  },
+  "plots": [
+    "01_model_comparison.png",
+    "02_confusion_matrices.png",
+    "03_roc_curves.png",
+    "04_autoencoder_reconstruction.png",
+    "05_zeroday_detection.png",
+    "06_feature_importance.png",
+    "07_severity_response_summary.png"
+  ],
+  "total_pipeline_seconds": 15.88
+}
