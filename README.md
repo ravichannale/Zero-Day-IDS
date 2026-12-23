@@ -234,9 +234,3 @@ The three zero-day families are never used for:
 
 They appear only in the test set. This demonstrates whether the anomaly-based portion of the hybrid system can detect attacks that supervised models have never seen.
 
-## Team
-
-- Ravi - 1CR23CS144
-- Charan R A - 1CR23CS047
-- Project guide: Mrs V N Manju
-- Department of CSE, CMR Institute of Technology, Bangalore
